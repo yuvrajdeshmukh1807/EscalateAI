@@ -1,0 +1,11 @@
+Q: How long does a refund take? Where does my refund go?
+H: Refund ke paise kab aur kahan aayenge?
+A: After the warehouse approves a returned item, prepaid refunds take 5–7 business days to reach the original payment method. The refund reference appears in My Orders.
+R: Warehouse ki approval ke baad prepaid refund original payment method mein 5–7 working days mein aata hai. Reference My Orders mein milega.
+D: वेयरहाउस की मंज़ूरी के बाद प्रीपेड रिफंड मूल भुगतान माध्यम में 5–7 कार्यदिवस में आता है। संदर्भ संख्या My Orders में मिलेगी।
+
+Q: How are cash on delivery refunds paid?
+H: COD refund kaise milega?
+A: For cash on delivery, add bank details through the secure refund form in My Orders. Support agents will never ask for a PIN or OTP in chat.
+R: COD refund ke liye My Orders ke secure refund form mein bank details bharein. Chat mein PIN ya OTP share na karein.
+D: कैश ऑन डिलीवरी के रिफंड के लिए My Orders के सुरक्षित फ़ॉर्म में बैंक विवरण भरें। चैट में पिन या ओटीपी साझा न करें।

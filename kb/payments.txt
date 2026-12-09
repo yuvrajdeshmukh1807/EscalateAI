@@ -1,0 +1,11 @@
+Q: What payment methods do you accept? Can I pay with UPI?
+H: Kaunse payment methods hain? UPI se pay kar sakta hoon?
+A: Pay with UPI, Indian debit or credit cards, or net banking. Cash on delivery is available for eligible pin codes on orders up to ₹3,000. Checkout shows availability.
+R: UPI, Indian debit/credit card ya net banking se pay karein. Eligible PIN code par ₹3,000 tak ke order ke liye COD checkout mein dikhega.
+D: यूपीआई, भारतीय डेबिट या क्रेडिट कार्ड और नेट बैंकिंग से भुगतान करें। योग्य पिन कोड पर ₹3,000 तक के ऑर्डर के लिए कैश ऑन डिलीवरी का विकल्प चेकआउट में दिखेगा।
+
+Q: My payment failed but money was debited. What should I do?
+H: Payment fail hua par paise kat gaye?
+A: Check My Orders before paying again. If no order exists, allow 3 business days for a bank reversal. After that, share the transaction reference with support.
+R: Dobara pay karne se pehle My Orders dekhein. Order na ho toh bank reversal ke liye 3 working days dein. Phir transaction reference support ko dein.
+D: फिर से भुगतान करने से पहले My Orders देखें। ऑर्डर न बने तो बैंक रिवर्सल के लिए 3 कार्यदिवस दें। इसके बाद सपोर्ट को लेनदेन की संदर्भ संख्या दें।

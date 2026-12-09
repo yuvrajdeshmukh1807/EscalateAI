@@ -1,0 +1,152 @@
+[
+  {
+    "id": "ORD-1001",
+    "customer": "Aarav Desai",
+    "status": "in_transit",
+    "items": [
+      "Desk lamp"
+    ],
+    "delivery_date": "2026-12-10",
+    "refundable": false
+  },
+  {
+    "id": "ORD-1002",
+    "customer": "Meera Kulkarni",
+    "status": "delivered",
+    "items": [
+      "Steel bottle"
+    ],
+    "delivery_date": "2026-12-05",
+    "refundable": true
+  },
+  {
+    "id": "ORD-1003",
+    "customer": "Kabir Joshi",
+    "status": "processing",
+    "items": [
+      "Travel pouch"
+    ],
+    "delivery_date": "2026-12-14",
+    "refundable": false
+  },
+  {
+    "id": "ORD-1004",
+    "customer": "Ananya Shah",
+    "status": "delivered",
+    "items": [
+      "Reading light"
+    ],
+    "delivery_date": "2026-12-04",
+    "refundable": true
+  },
+  {
+    "id": "ORD-1005",
+    "customer": "Riya Patil",
+    "status": "out_for_delivery",
+    "items": [
+      "Yoga mat"
+    ],
+    "delivery_date": "2026-12-09",
+    "refundable": false
+  },
+  {
+    "id": "ORD-1006",
+    "customer": "Vihaan Rao",
+    "status": "cancelled",
+    "items": [
+      "Canvas tote"
+    ],
+    "delivery_date": null,
+    "refundable": false
+  },
+  {
+    "id": "ORD-1007",
+    "customer": "Tara Iyer",
+    "status": "delivered",
+    "items": [
+      "Bluetooth speaker"
+    ],
+    "delivery_date": "2026-12-06",
+    "refundable": true
+  },
+  {
+    "id": "ORD-1008",
+    "customer": "Dev Menon",
+    "status": "processing",
+    "items": [
+      "Notebook set"
+    ],
+    "delivery_date": "2026-12-13",
+    "refundable": false
+  },
+  {
+    "id": "ORD-1009",
+    "customer": "Isha More",
+    "status": "in_transit",
+    "items": [
+      "Digital clock"
+    ],
+    "delivery_date": "2026-12-11",
+    "refundable": false
+  },
+  {
+    "id": "ORD-1010",
+    "customer": "Om Kamat",
+    "status": "delivered",
+    "items": [
+      "USB hub"
+    ],
+    "delivery_date": "2026-12-02",
+    "refundable": true
+  },
+  {
+    "id": "ORD-1011",
+    "customer": "Diya Roy",
+    "status": "delivered",
+    "items": [
+      "Lunch box"
+    ],
+    "delivery_date": "2026-12-05",
+    "refundable": true
+  },
+  {
+    "id": "ORD-1012",
+    "customer": "Arjun Nair",
+    "status": "out_for_delivery",
+    "items": [
+      "Tea infuser"
+    ],
+    "delivery_date": "2026-12-09",
+    "refundable": false
+  },
+  {
+    "id": "ORD-1013",
+    "customer": "Maya Raut",
+    "status": "processing",
+    "items": [
+      "Laptop stand"
+    ],
+    "delivery_date": "2026-12-15",
+    "refundable": false
+  },
+  {
+    "id": "ORD-1014",
+    "customer": "Neel Sethi",
+    "status": "delivered",
+    "items": [
+      "Cable organiser"
+    ],
+    "delivery_date": "2026-12-01",
+    "refundable": true
+  },
+  {
+    "id": "ORD-1015",
+    "customer": "Sara Kale",
+    "status": "delivered",
+    "items": [
+      "Custom print"
+    ],
+    "delivery_date": "2026-12-03",
+    "refundable": false
+  }
+]

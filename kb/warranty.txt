@@ -1,0 +1,11 @@
+Q: How long is the electronics warranty? What does the warranty cover?
+H: Electronics ki warranty kitne din ki hai aur kya cover hota hai?
+A: Northstar-branded electronics carry a 12-month warranty from delivery for manufacturing defects. Accidental damage, water damage and normal wear are excluded.
+R: Northstar electronics par delivery se 12 mahine tak manufacturing defects ki warranty hai. Accident, paani se damage aur normal wear cover nahi hote.
+D: Northstar इलेक्ट्रॉनिक्स पर डिलीवरी से 12 महीने तक निर्माण संबंधी दोषों की वारंटी है। दुर्घटना, पानी से नुकसान और सामान्य टूट-फूट इसमें शामिल नहीं हैं।
+
+Q: How do I claim a warranty repair?
+H: Warranty claim kaise karein?
+A: Open My Orders, select the product, then choose Warranty help. Attach the invoice and a photo of the defect. An agent reviews the claim within 2 business days.
+R: My Orders mein product kholkar Warranty help select karein. Invoice aur defect ki photo lagayein. Agent 2 working days mein claim review karega.
+D: My Orders में उत्पाद चुनकर Warranty help खोलें। बिल और दोष की फ़ोटो लगाएँ। एजेंट 2 कार्यदिवस में दावे की समीक्षा करेगा।

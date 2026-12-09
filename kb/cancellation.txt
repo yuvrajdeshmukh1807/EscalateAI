@@ -1,0 +1,11 @@
+Q: When can I cancel my order? How do cancellations work?
+H: Order cancel kab aur kaise kar sakta hoon?
+A: Before dispatch, open My Orders, choose the order and select Cancel items. Once dispatched, cancellation closes. Eligible products may be returned after delivery.
+R: Dispatch se pehle My Orders mein order kholkar Cancel items chunein. Dispatch ke baad cancellation band ho jaata hai. Eligible product delivery ke baad return ho sakta hai.
+D: डिस्पैच से पहले My Orders में ऑर्डर खोलकर Cancel items चुनें। डिस्पैच के बाद रद्द करने का विकल्प बंद हो जाता है। योग्य उत्पाद डिलीवरी के बाद लौटाए जा सकते हैं।
+
+Q: Can I cancel just one item in a multi-item order?
+H: Ek order ka sirf ek item cancel karna hai?
+A: Choose individual items under Cancel items before dispatch. The remaining items keep their order number and continue normally.
+R: Dispatch se pehle Cancel items mein individual item chunein. Baaki items usi order number par process honge.
+D: डिस्पैच से पहले Cancel items में अलग-अलग आइटम चुनें। बाकी आइटम उसी ऑर्डर संख्या पर आगे बढ़ेंगे।

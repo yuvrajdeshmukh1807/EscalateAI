@@ -1,0 +1,11 @@
+Q: How much does standard shipping cost? Is delivery free?
+H: Standard delivery ka charge kitna hai?
+A: Standard shipping within India is free on orders of ₹999 or more. Below ₹999, the standard delivery fee is ₹59.
+R: India mein ₹999 ya usse zyada ke order par standard delivery free hai. ₹999 se kam par ₹59 delivery fee lagti hai.
+D: भारत में ₹999 या अधिक के ऑर्डर पर सामान्य डिलीवरी मुफ़्त है। ₹999 से कम पर डिलीवरी शुल्क ₹59 है।
+
+Q: How many days does standard delivery take? Do you ship overseas?
+H: Standard shipping mein kitne din lagte hain? International shipping hai?
+A: Standard delivery takes 3–6 business days after dispatch. Northstar ships within India only. Track the carrier estimate from My Orders after dispatch.
+R: Dispatch ke baad standard delivery mein 3–6 working days lagte hain. Northstar sirf India mein ship karta hai. My Orders mein tracking dekhein.
+D: डिस्पैच के बाद सामान्य डिलीवरी में 3–6 कार्यदिवस लगते हैं। Northstar केवल भारत में डिलीवरी करता है। My Orders में ट्रैकिंग देखें।

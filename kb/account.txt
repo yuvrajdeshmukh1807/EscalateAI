@@ -1,0 +1,11 @@
+Q: How do I reset a forgotten password? When does the reset link expire?
+H: Password bhool gaya, reset link kitni der chalega?
+A: Select Forgot password on the sign-in page and enter your registered email. The reset link expires after 30 minutes. Check Spam if it does not arrive.
+R: Sign-in page par Forgot password chunein aur registered email daalein. Reset link 30 minute tak valid hai. Inbox mein na mile toh Spam dekhein.
+D: साइन-इन पेज पर Forgot password चुनें और पंजीकृत ईमेल दर्ज करें। रीसेट लिंक 30 मिनट तक वैध है। इनबॉक्स में न मिले तो स्पैम देखें।
+
+Q: How do I update my saved address?
+H: Saved address kaise badlu?
+A: Open Account, then Address book, to edit a saved address. This updates future checkouts. For an existing order, contact support before dispatch.
+R: Account mein Address book kholkar saved address edit karein. Badlav future orders par lagega. Existing order ke liye dispatch se pehle support se baat karein.
+D: Account में Address book खोलकर पता बदलें। नया पता भविष्य के ऑर्डर पर लागू होगा। मौजूदा ऑर्डर के लिए डिस्पैच से पहले सपोर्ट से संपर्क करें।
