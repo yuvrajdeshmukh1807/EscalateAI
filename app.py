@@ -6,6 +6,7 @@ from uuid import UUID, uuid4
 
 import agent_logic as agent
 import db
+import llm
 import pandas as pd
 import rag
 import settings
@@ -200,8 +201,12 @@ def submit(message):
 if "queued_turn" in st.session_state:
     queued = st.session_state.queued_turn
     try:
+        llm.clear_error()
+        st.session_state.pop("llm_warning", None)
         with st.spinner("Checking the conversation and store records…"):
             agent.answer(*queued)
+        if not settings.demo_mode() and llm.last_error():
+            st.session_state.llm_warning = llm.last_error()
         del st.session_state.queued_turn
     except Exception:
         log.exception("Support turn failed")
@@ -259,6 +264,10 @@ with customer:
                 unsafe_allow_html=True,
             )
             transcript(chat_id)
+            if warning := st.session_state.get("llm_warning"):
+                st.warning(
+                    f"Gemini API call failed ({warning}). Verify GEMINI_API_KEY and GEMINI_MODEL, or clear GEMINI_API_KEY to use Local demo mode."
+                )
             prompt = st.chat_input(
                 "Ask about your order or a store policy", max_chars=3000, key="composer"
             )

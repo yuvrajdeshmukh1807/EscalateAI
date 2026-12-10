@@ -10,6 +10,22 @@ import settings
 log = logging.getLogger(__name__)
 INTENTS = {"faq", "order_status", "refund", "password_reset", "privacy", "other"}
 SENTIMENTS = {"calm", "frustrated", "angry"}
+FALLBACK_MODELS = ("gemini-2.5-flash", "gemini-2.0-flash")
+_LAST_ERROR = ""
+
+
+def last_error():
+    return _LAST_ERROR
+
+
+def clear_error():
+    global _LAST_ERROR
+    _LAST_ERROR = ""
+
+
+def _is_model_error(exc):
+    text = str(exc).lower()
+    return type(exc).__name__ == "NotFound" or "not found" in text or "is not supported" in text
 
 
 def call_model(instructions, data):
@@ -17,17 +33,29 @@ def call_model(instructions, data):
     import google.generativeai as genai
 
     genai.configure(api_key=settings.api_key())
-    model = genai.GenerativeModel(settings.model_name(), system_instruction=instructions)
-    response = model.generate_content(
-        json.dumps(data, ensure_ascii=False),
-        generation_config={"response_mime_type": "application/json", "temperature": 0.1},
-        request_options={"timeout": 30, "retry": None},
-    )
-    return response.text
+    primary = settings.model_name()
+    candidates = [primary, *(m for m in FALLBACK_MODELS if m != primary)]
+    payload = json.dumps(data, ensure_ascii=False)
+    for idx, model_id in enumerate(candidates):
+        try:
+            model = genai.GenerativeModel(model_id, system_instruction=instructions)
+            response = model.generate_content(
+                payload,
+                generation_config={"response_mime_type": "application/json", "temperature": 0.1},
+                request_options={"timeout": 30, "retry": None},
+            )
+            return response.text
+        except Exception as exc:  # noqa: BLE001 - inspect provider model errors for fallback
+            if idx + 1 < len(candidates) and _is_model_error(exc):
+                log.warning("Model %s unavailable (%s); trying fallback", model_id, type(exc).__name__)
+                continue
+            raise
 
 
 def json_reply(instructions, data, validator, fallback):
     """Retry once on malformed JSON, schema errors or provider errors."""
+    global _LAST_ERROR
+    _LAST_ERROR = ""
     for attempt in range(2):
         try:
             retry_hint = (
@@ -39,8 +67,11 @@ def json_reply(instructions, data, validator, fallback):
             raw = re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", raw, flags=re.IGNORECASE).strip()
             obj = json.loads(raw)
             if isinstance(obj, dict) and validator(obj):
+                _LAST_ERROR = ""
                 return obj
+            _LAST_ERROR = "InvalidResponse"
         except Exception as exc:  # noqa: BLE001 - provider exceptions vary by adapter
+            _LAST_ERROR = type(exc).__name__
             # Avoid logging message bodies, key-bearing URLs or customer details.
             log.warning(
                 "Model response unavailable (%s, attempt %d)", type(exc).__name__, attempt + 1

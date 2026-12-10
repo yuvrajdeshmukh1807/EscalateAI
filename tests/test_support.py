@@ -489,6 +489,39 @@ class SupportFlow(unittest.TestCase):
             self.assertEqual(settings.api_key(), "secret-key")
             self.assertEqual(settings.model_name(), "gemini-test")
 
+    def test_model_not_found_falls_back_to_supported_flash(self):
+        import google.generativeai as genai
+        from google.api_core.exceptions import NotFound
+
+        payload = '{"reply":"Ready"}'
+        response = genai.protos.GenerateContentResponse(
+            candidates=[
+                genai.protos.Candidate(
+                    content=genai.protos.Content(
+                        role="model", parts=[genai.protos.Part(text=payload)]
+                    )
+                )
+            ]
+        )
+
+        def fake_generate(request, **kwargs):
+            if "gemini-3.8-flash" in request.model:
+                raise NotFound("404 models/gemini-3.8-flash is not found")
+            return response
+
+        with (
+            patch.dict(
+                os.environ,
+                {"GEMINI_API_KEY": "unit-test-placeholder", "GEMINI_MODEL": "gemini-3.8-flash"},
+            ),
+            patch("google.generativeai.client.get_default_generative_client") as client,
+        ):
+            client.return_value.generate_content.side_effect = fake_generate
+            self.assertEqual(llm.call_model("Return JSON.", {"message": "hello"}), payload)
+            called_models = [c.args[0].model for c in client.return_value.generate_content.call_args_list]
+            self.assertEqual(len(called_models), 2)
+            self.assertIn("gemini-2.5-flash", called_models[1])
+
 
 if __name__ == "__main__":
     unittest.main()

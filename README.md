@@ -31,7 +31,7 @@ cp .env.example .env
 
 ## Enable Gemini
 
-Enter your own key beside `GEMINI_API_KEY=` in **.env** and restart Streamlit. The default model is `gemini-3.8-flash`. Set `GEMINI_MODEL` to an enabled Flash model with JSON output if your account has different model access. The app uses the requested `google-generativeai` SDK. The only provider-specific code is `call_model(instructions, data)` in **llm.py**. [Google AI Studio API keys](https://aistudio.google.com/apikey) · [Gemini model information](https://ai.google.dev/gemini-api/docs/models)
+Enter your own key beside `GEMINI_API_KEY=` in **.env** and restart Streamlit. The default model is `gemini-2.5-flash`. Set `GEMINI_MODEL` to an enabled Flash model with JSON output if your account has different model access. The app uses the requested `google-generativeai` SDK. The only provider-specific code is `call_model(instructions, data)` in **llm.py**. [Google AI Studio API keys](https://aistudio.google.com/apikey) · [Gemini model information](https://ai.google.dev/gemini-api/docs/models)
 
 | Setting | Behavior |
 | --- | --- |
