@@ -114,3 +114,8 @@ The collection uses 300-word chunks with a 40-word overlap and keeps page number
 ```
 
 The tests use isolated temporary state, real SQLite, real Chroma and Streamlit's AppTest. They cover policy retrieval, PDF ingestion, confidence thresholds, failed tools, concurrent refunds, retry recovery, scoped learning and the complete **Send & Learn** flow. Provider-contract tests exercise the actual Gemini SDK request format with a simulated transport. Testing a live Gemini response requires your own key.
+
+## Deploy
+
+- **Streamlit Community Cloud:** Point the app to `app.py` and Python 3.11/3.12. Leave Secrets empty for **Local demo** mode, or add `GEMINI_API_KEY` (and optional `GEMINI_MODEL`, `ESCALATEAI_MODE`, `ESCALATEAI_EMBEDDINGS`) in Streamlit **Secrets** — `settings.py` reads environment variables first and falls back to `st.secrets`.
+- **Docker / Render / Railway / Cloud Run:** Build and run with the included `Dockerfile` (listens on `0.0.0.0:${PORT:-8501}` with a `/_stcore/health` health check). Mount a persistent volume and set `ESCALATEAI_STATE_DIR` to that mount path if you want SQLite tickets, Chroma indexes, and `orders.json` to survive restarts.

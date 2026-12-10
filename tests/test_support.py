@@ -474,6 +474,21 @@ class SupportFlow(unittest.TestCase):
             agent.parameter("refund", {"order_id": "ORD-1002"}, "Refund ORD-1002 or ORD-1003", [])
         )
 
+    def test_streamlit_secrets_fallback(self):
+        import streamlit as st
+
+        with (
+            patch.dict(
+                os.environ,
+                {"GEMINI_API_KEY": "", "GEMINI_MODEL": "", "ESCALATEAI_MODE": "auto"},
+                clear=False,
+            ),
+            patch.object(st, "secrets", {"GEMINI_API_KEY": "secret-key", "GEMINI_MODEL": "gemini-test"}),
+        ):
+            self.assertFalse(settings.demo_mode())
+            self.assertEqual(settings.api_key(), "secret-key")
+            self.assertEqual(settings.model_name(), "gemini-test")
+
 
 if __name__ == "__main__":
     unittest.main()

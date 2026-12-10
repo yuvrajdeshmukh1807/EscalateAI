@@ -3,7 +3,6 @@
 import json
 import logging
 import math
-import os
 import re
 
 import settings
@@ -17,8 +16,8 @@ def call_model(instructions, data):
     """Provider boundary. Return plain model text. Use only synthetic support data."""
     import google.generativeai as genai
 
-    genai.configure(api_key=os.environ["GEMINI_API_KEY"])
-    model = genai.GenerativeModel(settings.MODEL, system_instruction=instructions)
+    genai.configure(api_key=settings.api_key())
+    model = genai.GenerativeModel(settings.model_name(), system_instruction=instructions)
     response = model.generate_content(
         json.dumps(data, ensure_ascii=False),
         generation_config={"response_mime_type": "application/json", "temperature": 0.1},
