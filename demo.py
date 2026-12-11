@@ -39,7 +39,8 @@ def _faq(query, docs, lang):
                         for q in (fields["Q"], fields.get("H", ""), fields.get("D", ""))
                     )
         for example, answer in candidates:
-            scores = [_match(query, e) for e in re.split(r"[?？]", example) if e.strip()]
+            parts = [e for e in re.split(r"[?？]", example) if e.strip()]
+            scores = [_match(query, e) for e in [*parts, example]]
             score = max(scores, default=0.0)
             if meta["kind"] == "qa" and score >= 0.6:
                 score += 0.07
@@ -76,8 +77,9 @@ def classify(message, history, docs, pending=None):
     score, answer, source = _faq(message, docs, lang)
     intent = None
     leftover = re.sub(r"\bord[-\s]?\d+\b", "", EMAIL_RE.sub("", text))
+    leftover = re.sub(r"\b(it|that|here)'s\b", "", leftover)
     filler = re.sub(
-        r"\b(my|the|its|it|is|here|order|email|address|number|id|mera|meri|yeh|hai|this)\b",
+        r"\b(my|the|its|it|is|that|here|order|email|address|number|id|mera|meri|yeh|hai|this)\b",
         "",
         leftover,
     )
@@ -133,7 +135,7 @@ def classify(message, history, docs, pending=None):
             result["detected_intent"] = "refund_request"
     elif not re.search(r"refund|रिफंड", text) and (
         re.search(
-            r"track|order status|status of|where.{0,20}(?:order|parcel|package|it)|order.{0,10}(?:kahan|kidhar)|ऑर्डर कहाँ",
+            r"track|order status|status of|where.{0,20}(?:order|parcel|package|it)|order.{0,15}(?:kahan|kidhar|kab)|ऑर्डर कहाँ",
             text,
         )
         or (ids and re.search(r"status|where|track|delivered|kahan|kidhar|kab", text))

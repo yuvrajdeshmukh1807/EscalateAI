@@ -24,7 +24,7 @@ def _setting(key, default=""):
     return default
 
 
-STATE = Path(os.environ.get("ESCALATEAI_STATE_DIR", ROOT / "runtime")).expanduser().resolve()
+STATE = Path(_setting("ESCALATEAI_STATE_DIR") or ROOT / "runtime").expanduser().resolve()
 KB = ROOT / "kb"
 SEED_ORDERS = ROOT / "data" / "orders.json"
 MODEL = _setting("GEMINI_MODEL", "gemini-2.5-flash")

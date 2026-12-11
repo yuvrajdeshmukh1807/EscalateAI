@@ -71,7 +71,7 @@ def language(message, history=()):
     if re.search(r"[\u0900-\u097f]", text):
         return "hi"
     if re.search(
-        r"\b(hai|hain|hoon|hu|kya|mera|meri|mere|mujhe|nahi|chahiye|karo|batao|bataiye|kab|kahan|kaise|kitne|kitna|bhai|paise|wapas|karna|sakte|se baat|ka|ki|ko)\b",
+        r"\b(hai|hain|hoon|hu|kya|mera|meri|mere|mujhe|nahi|chahiye|karo|batao|bataiye|kab|kahan|kaise|kitne|kitna|kitni|bhai|paise|wapas|karna|karni|sakte|se baat|aayega|milega|gaya|ka|ki|ko)\b",
         text,
         re.IGNORECASE,
     ):
@@ -91,7 +91,9 @@ def asks_for_human(text):
             r"(?:\b(?:human|live agent|real (?:person|agent)|representative|supervisor)\b|"
             r"(?:talk|speak|connect|transfer|chat|escalate|put me through).{0,35}\b(?:agent|person|manager|someone)\b|"
             r"\b(?:need|want|call|get me)\s+(?:a |an )?(?:support )?agent\b|"
-            r"\bagent\s+(?:please|se|chahiye)|^\s*agent[.!? ]*$|इंसान|एजेंट.{0,15}बात|मानव एजेंट)",
+            r"\b(?:insaan|agent)\s+(?:please|se|chahiye)|"
+            r"\b(?:insaan|agent)\s+(?:se\s+)?(?:baat|connect|mila)|"
+            r"^\s*agent[.!? ]*$|इंसान|एजेंट.{0,15}बात|मानव एजेंट)",
             text,
         )
     )

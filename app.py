@@ -105,6 +105,7 @@ chat_id = st.session_state.chat_id
 
 def new_chat():
     st.session_state.chat_id = uuid4().hex
+    st.session_state.pop("llm_warning", None)
     st.query_params["chat"] = st.session_state.chat_id
 
 

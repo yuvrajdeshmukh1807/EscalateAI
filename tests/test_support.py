@@ -522,6 +522,44 @@ class SupportFlow(unittest.TestCase):
             self.assertEqual(len(called_models), 2)
             self.assertIn("gemini-2.5-flash", called_models[1])
 
+    def test_all_kb_topics_contractions_and_hinglish_edges(self):
+        kb_checks = [
+            ("How do I reset my password?", "30 minutes"),
+            ("Password bhool gaya, reset link kitni der chalega?", "30 minute"),
+            ("How do I update my saved address?", "Address book"),
+            ("When can I cancel my order?", "Cancel items"),
+            ("Can I cancel just one item in a multi-item order?", "individual items"),
+            ("What payment methods do you accept?", "UPI"),
+            ("Do you accept UPI?", "UPI"),
+            ("My payment failed but money was debited", "3 business days"),
+            ("How long does a refund take?", "5–7 business days"),
+            ("How are cash on delivery refunds paid?", "secure refund form"),
+            ("What is your return policy?", "14 calendar days"),
+            ("Can I return an opened hygiene item?", "48 hours"),
+            ("How much does standard shipping cost?", "₹999"),
+            ("Do you ship internationally?", "India only"),
+            ("How long is the electronics warranty?", "12-month warranty"),
+            ("How do I claim a warranty repair?", "Warranty help"),
+        ]
+        for query, expected in kb_checks:
+            self.chat = uuid4().hex
+            out = self.turn(query)
+            self.assertIn(expected, out["content"], f"Failed KB query: {query}")
+
+        # Contraction follow-ups ("It's ORD-1001" / "It's ORD-1002") and Hinglish "kab"
+        self.chat = uuid4().hex
+        self.turn("Track my order")
+        self.assertIn("in transit", self.turn("It's ORD-1001")["content"])
+
+        self.chat = uuid4().hex
+        self.turn("Mera order kab aayega?")
+        self.assertIn("raaste mein", self.turn("ORD-1001")["content"])
+
+        # Roman Hindi human escalation
+        self.chat = uuid4().hex
+        res = self.turn("insaan se baat karni hai")
+        self.assertEqual(json.loads(res["trace"])["outcome"], "escalated")
+
 
 if __name__ == "__main__":
     unittest.main()

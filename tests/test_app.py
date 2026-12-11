@@ -117,3 +117,49 @@ class WorkspaceUI(unittest.TestCase):
             at.button(key="new_chat").click().run()
             self.assertFalse(at.exception)
             self.assertEqual([m.value for m in at.metric], ["1", "0", "1", "1"])
+
+    def test_inbox_validation_resolved_view_and_connect_decline(self):
+        with (
+            tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp,
+            patch.object(settings, "STATE", Path(tmp)),
+            patch.dict(os.environ, {"ESCALATEAI_MODE": "demo", "ESCALATEAI_EMBEDDINGS": "local"}),
+        ):
+            at = AppTest.from_file(str(settings.ROOT / "app.py"), default_timeout=45).run()
+            # Decline human connection
+            at.button(key="sample_Ask about gift notes").click().run()
+            at.chat_input[0].set_value("No").run()
+            self.assertTrue(any("Understood." in w.value for w in at.text))
+
+            # Escalate cleanly and test empty reply guard, search, and resolved view
+            at.chat_input[0].set_value("Connect me to a human agent.").run()
+            at.text_area[0].set_value("   ")
+            next(b for b in at.button if b.label == "Send & Learn").click().run()
+            self.assertTrue(any("Enter a reply before sending." in e.value for e in at.error))
+
+            at.text_input(key="inbox_search_Open").set_value("nonexistent-ticket").run()
+            self.assertTrue(any("No matching tickets." in c.value for c in at.caption))
+
+            at.text_area[0].set_value("Happy to help with gift notes.")
+            next(b for b in at.button if b.label == "Send & Learn").click().run()
+            at.radio(key="bucket").set_value("Resolved").run()
+            self.assertFalse(at.exception)
+            self.assertTrue(any("Happy to help with gift notes." in w.value for w in at.text))
+
+    def test_live_api_failure_surfaces_warning_and_clears_on_new_chat(self):
+        import llm
+
+        with (
+            tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp,
+            patch.object(settings, "STATE", Path(tmp)),
+            patch.dict(
+                os.environ,
+                {"ESCALATEAI_MODE": "auto", "GEMINI_API_KEY": "bad-key", "ESCALATEAI_EMBEDDINGS": "local"},
+            ),
+            patch.object(llm, "call_model", side_effect=RuntimeError("boom")),
+        ):
+            at = AppTest.from_file(str(settings.ROOT / "app.py"), default_timeout=45).run()
+            at.chat_input[0].set_value("Where is my order?").run()
+            self.assertFalse(at.exception)
+            self.assertTrue(any("Gemini API call failed (RuntimeError)" in w.value for w in at.warning))
+            at.button(key="new_chat").click().run()
+            self.assertFalse(any("Gemini API call failed" in w.value for w in at.warning))
